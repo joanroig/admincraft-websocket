@@ -11,7 +11,7 @@
   "dependencies": {
     "jsonwebtoken": "^9.0.2",
     "rcon-client": "^4.2.5",
-    "ws": "^8.18.0"
+    "ws": "^8.23.1"
   },
   "devDependencies": {
     "nodemon": "^3.0.1"
