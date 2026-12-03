@@ -319,6 +319,18 @@ test("Java commands use RCON and close the connection", async () => {
   ]);
 });
 
+test("Java catalog reads the console help without duplicate namespace aliases", async () => {
+  const backend = createJavaBackend({ containerName: "java", rconPassword: "test" }, {
+    Rcon: {},
+    execFile(file, args, callback) {
+      assert.equal(file, "docker");
+      assert.deepEqual(args, ["exec", "java", "rcon-cli", "minecraft:help"]);
+      callback(null, "/give <target>/gamerule <rule>/list/spark <args>/paper:spark <args>");
+    },
+  });
+  assert.deepEqual(await backend.commandCatalog(), ["gamerule", "give", "list", "spark"]);
+});
+
 test("Java RCON requires a password", () => {
   assert.throws(
     () => createJavaBackend({ dockerEnabled: false }, { Rcon: {} }),

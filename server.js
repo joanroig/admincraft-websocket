@@ -169,6 +169,13 @@ wss.on("connection", (ws, request) => {
       version: BRIDGE_VERSION,
       connectedAt: new Date().toISOString(),
     });
+    if (user.commandCatalog === true && capabilities.includes("commands") && backend.commandCatalog) {
+      void backend.commandCatalog().then((commands) => {
+        if (commands.length) sendEvent(ws, "admincraft.command-catalog", { commands });
+      }).catch(() => {
+        // A stopped server or an image without rcon-cli uses the app catalog.
+      });
+    }
   } else {
     send(
       ws,

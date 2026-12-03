@@ -314,6 +314,7 @@ function createJavaBackend(config, dependencies = {}) {
   const containerName = config.containerName || "minecraft";
   const dockerEnabled = config.dockerEnabled !== false;
   const docker = dockerTools(containerName, dockerEnabled, dependencies);
+  const execFileImpl = dependencies.execFile || execFile;
 
   if (!config.rconPassword) {
     throw new Error("RCON_PASSWORD is required when SERVER_TYPE is java.");
@@ -338,6 +339,20 @@ function createJavaBackend(config, dependencies = {}) {
 
   return {
     edition: "java",
+    async commandCatalog() {
+      if (!dockerEnabled || (config.rconHost && config.rconHost !== containerName)) return [];
+      // The image's RCON client reads the full help response, which spans
+      // multiple packets on Paper. RCON-only servers can use the app catalog.
+      let help = await runFile(execFileImpl, "docker", ["exec", containerName, "rcon-cli", "minecraft:help"]);
+      if (!help.startsWith("/")) help = await runFile(execFileImpl, "docker", ["exec", containerName, "rcon-cli", "help"]);
+      const names = new Set(Array.from(help.matchAll(/\/([a-z0-9_?:-]+)(?=\s|\/|$)/gu), (match) => match[1]));
+      // A partial help page or an error must not replace the app's catalog.
+      if (!names.has("give") || !names.has("gamerule") || !names.has("list")) return [];
+      return [...names].filter((name) => {
+        const separator = name.indexOf(":");
+        return separator === -1 || !names.has(name.slice(separator + 1));
+      }).sort();
+    },
     capabilities: [
       "commands",
       "status",
