@@ -15,10 +15,9 @@ on:
         options:
           - release
           - prerelease
-  workflow_run:
-    workflows: ["Bump Version & Release"]
-    types:
-      - completed
+
+permissions:
+  contents: read
 
 jobs:
   get-version:
@@ -42,8 +41,23 @@ jobs:
           fi
           echo "version=$VERSION" >> $GITHUB_OUTPUT
           echo "prerelease=$PRERELEASE" >> $GITHUB_OUTPUT
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm audit --omit=dev --audit-level=high
+
   build-and-push:
-    needs: get-version
+    needs: [get-version, test]
+    permissions:
+      contents: write
+      packages: write
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
@@ -89,13 +103,10 @@ jobs:
           readme-filepath: ./README.md
           short-description: "WebSocket bridge to control Minecraft Bedrock and Java servers with Admincraft"
       - name: Create GitHub Release
-        id: create_release
-        uses: actions/create-release@v1
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ needs.get-version.outputs.version }}
-          release_name: Release ${{ needs.get-version.outputs.version }}
+          name: Release ${{ needs.get-version.outputs.version }}
           draft: false
           prerelease: ${{ needs.get-version.outputs.prerelease }}
           body: |
