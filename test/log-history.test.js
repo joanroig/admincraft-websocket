@@ -1,6 +1,13 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { trimVisibleLogHistory } = require("../log-history");
+const { isInternalStateReply, trimVisibleLogHistory } = require("../log-history");
+
+test("poll filtering keeps player chat and matches complete status replies", () => {
+  assert.equal(isInternalStateReply("[12:00:00 INFO]: <Alex> The time is 123"), false);
+  assert.equal(isInternalStateReply("There are 2/10 players online for the event"), false);
+  assert.equal(isInternalStateReply(">....\r\x1b[K[12:00:00 INFO]: The time is 123"), true);
+  assert.equal(isInternalStateReply("There are 2 of a max of 10 players online: Alex, Steve"), true);
+});
 
 test("history trimming ignores state polling before applying visible limit", () => {
   const lines = [

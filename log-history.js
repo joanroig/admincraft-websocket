@@ -1,7 +1,13 @@
 function isInternalStateReply(message) {
+  const body = message
+    .replace(/\x1b\[[0-?]*[ -/]*[@-~]/gu, "")
+    .replace(/^>\.{4}\r(?=\[)/u, "")
+    .replace(/^\[(?:\d{4}-\d{2}-\d{2} )?\d{2}:\d{2}:\d{2}(?::\d+)? INFO\]:?\s*/u, "")
+    .trim();
   return (
-    /(?:Daytime is|The time is) \d+/u.test(message) ||
-    /There are \d+(?:\/\d+| of a max of \d+) players online/u.test(message)
+    /^(?:Daytime is|The time is) \d+$/u.test(body) ||
+    /^There are \d+\/\d+ players online:?$/u.test(body) ||
+    /^There are \d+ of a max of \d+ players online(?::(?:\s*\w+(?:,\s*\w+)*)?)?$/u.test(body)
   );
 }
 
