@@ -60,13 +60,11 @@ function handleRequest(req, res) {
   res.end("Not Found");
 }
 
-let useSSL = USE_SSL;
-if (useSSL && (!fs.existsSync(CERT_PATH) || !fs.existsSync(KEY_PATH))) {
-  console.warn("SSL certificates not found. Starting without SSL.");
-  useSSL = false;
+if (USE_SSL && (!fs.existsSync(CERT_PATH) || !fs.existsSync(KEY_PATH))) {
+  throw new Error("USE_SSL=true requires certs/server.crt and certs/server.key.");
 }
 
-const server = useSSL
+const server = USE_SSL
   ? https.createServer(
       { cert: fs.readFileSync(CERT_PATH), key: fs.readFileSync(KEY_PATH) },
       handleRequest,
@@ -125,7 +123,7 @@ function createLogForwarder(ws, stream) {
 wss.on("connection", (ws, request) => {
   const url = new URL(
     request.url,
-    `${useSSL ? "wss" : "ws"}://${request.headers.host}`,
+    `${USE_SSL ? "wss" : "ws"}://${request.headers.host}`,
   );
   const authenticated = authenticate(
     url.searchParams.get("token"),
@@ -355,6 +353,6 @@ wss.on("connection", (ws, request) => {
 
 server.listen(PORT, () => {
   console.log(
-    `Admincraft ${backend.edition} bridge listening on port ${PORT}${useSSL ? " with SSL" : ""}`,
+    `Admincraft ${backend.edition} bridge listening on port ${PORT}${USE_SSL ? " with SSL" : ""}`,
   );
 });
