@@ -36,7 +36,10 @@ jobs:
       - name: Bump version (package.json)
         run: |
           BUMP_TYPE="${{ github.event.inputs.bump }}"
-          npm version $BUMP_TYPE --no-git-tag-version
+          CURRENT=$(node -p "require('./package.json').version")
+          BASE=$({ printf '%s\n' "$CURRENT"; git tag --list 'v*' | sed -nE 's/^v([0-9]+\.[0-9]+\.[0-9]+)$/\1/p'; } | sort -V | tail -n1)
+          npm version "$BASE" --no-git-tag-version --allow-same-version
+          npm version "$BUMP_TYPE" --no-git-tag-version
           VERSION=$(node -p "require('./package.json').version")
           echo "Bumped version to $VERSION"
       - name: Commit and tag version bump
@@ -45,9 +48,9 @@ jobs:
           git add package.json package-lock.json
           git commit -m "chore: bump version to $VERSION"
           git tag v$VERSION
-      - name: Push changes and tag
+      - name: Push the release tag
         run: |
-          git push --atomic origin HEAD:main "refs/tags/$(git describe --exact-match --tags HEAD)"
+          git push origin "refs/tags/$(git describe --exact-match --tags HEAD)"
 
       - name: Build and release the tagged version
         env:
