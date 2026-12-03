@@ -201,8 +201,9 @@ wss.on("connection", (ws, request) => {
     if (closed) return;
     const historyStdout = createLogForwarder(ws, "stdout");
     const historyStderr = createLogForwarder(ws, "stderr");
-    historyStdout.push(trimVisibleLogHistory(history.stdout || "", tail));
-    historyStderr.push(trimVisibleLogHistory(history.stderr || "", tail));
+    const historyOptions = { includeRoutine: signalComplete };
+    historyStdout.push(trimVisibleLogHistory(history.stdout || "", tail, historyOptions));
+    historyStderr.push(trimVisibleLogHistory(history.stderr || "", tail, historyOptions));
     historyStdout.flush();
     historyStderr.flush();
     if (signalComplete) {

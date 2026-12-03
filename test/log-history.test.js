@@ -32,3 +32,12 @@ test("history trimming returns only the requested meaningful tail", () => {
 
   assert.equal(trimVisibleLogHistory(lines.join("\n"), 2), lines.slice(1).join("\n"));
 });
+
+test("startup history has room for useful lines even after repeated RCON polls", () => {
+  const chat = "2026-08-17T10:00:00Z [12:00:00 INFO]: <Alex> Hello";
+  const routine = "2026-08-17T10:00:01Z >....\r\x1b[K[12:00:01 INFO]: Thread RCON Client /172.22.0.2 started";
+  const warning = "2026-08-17T10:00:02Z [12:00:02 WARN]: RCON authentication failed";
+  const data = [chat, routine, routine, warning].join("\n");
+  assert.equal(trimVisibleLogHistory(data, 2), [chat, warning].join("\n"));
+  assert.equal(trimVisibleLogHistory(data, 2, { includeRoutine: true }), [routine, warning].join("\n"));
+});
