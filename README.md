@@ -120,6 +120,8 @@ You can set up your server following [the server setup guide from Admincraft](ht
 
    The WebSocket server will be available on port `8080`.
 
+   The image includes a Docker health check. It requests `GET /healthz`, which answers `{"status":"ok"}` while the bridge is serving requests, so `docker ps` shows the container as `healthy`. The check covers only the bridge itself; a stopped Minecraft server does not mark it unhealthy.
+
 ## Development
 
 ### Running Locally

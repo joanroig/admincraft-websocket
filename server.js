@@ -17,6 +17,7 @@ const {
   splitLogLine,
   trimVisibleLogHistory,
 } = require("./log-history");
+const { handleHealthRequest } = require("./health");
 const { version: BRIDGE_VERSION } = require("./package.json");
 
 const USE_SSL = process.env.USE_SSL === "true";
@@ -47,6 +48,7 @@ const backend = createBackend({
 });
 
 function handleRequest(req, res) {
+  if (handleHealthRequest(req, res)) return;
   if (req.method === "GET" && req.url === "/getcert" && fs.existsSync(CERT_PATH)) {
     const certFilePath = path.join(__dirname, CERT_PATH);
     res.writeHead(200, {
