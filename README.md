@@ -236,3 +236,12 @@ Admincraft WebSocket version 1.1.0 and later is source-available under the
 [PolyForm Shield License 1.0.0](https://github.com/joanroig/admincraft-websocket/blob/main/LICENSE.md).
 See [LICENSING.md](https://github.com/joanroig/admincraft-websocket/blob/main/LICENSING.md)
 for the version boundary and third-party components.
+
+### Dependency updates
+
+Dependabot groups compatible updates and queues its pull requests for auto-merge
+after the required CLA and test checks pass. The quality workflow audits all npm
+dependencies, including development packages. High or critical security fixes on
+`main` are scanned and can trigger a patch image release. Branches must be current
+with `main`; conflicts and failed checks still need attention. Development watch
+mode uses `npm run dev` with Node.js 18.11 or newer.
