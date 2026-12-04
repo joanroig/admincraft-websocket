@@ -17,7 +17,8 @@ COPY . .
 EXPOSE 8080
 
 # Report whether the bridge answers its liveness endpoint
-HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \n  CMD ["node", "healthcheck.js"]
+HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
+  CMD ["node", "healthcheck.js"]
 
 # Define the command to run the application
 CMD ["npm", "start"]
