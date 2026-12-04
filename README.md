@@ -239,9 +239,9 @@ for the version boundary and third-party components.
 
 ### Dependency updates
 
-Dependabot groups compatible updates and queues its pull requests for auto-merge
+Dependabot groups compatible updates and queues minor and patch pull requests for auto-merge
 after the required CLA and test checks pass. The quality workflow audits all npm
 dependencies, including development packages. High or critical security fixes on
 `main` are scanned and can trigger a patch image release. Branches must be current
-with `main`; conflicts and failed checks still need attention. Development watch
+with `main`; major upgrades, conflicts, and failed checks still need attention. Development watch
 mode uses `npm run dev` with Node.js 18.11 or newer.
