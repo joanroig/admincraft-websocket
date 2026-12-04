@@ -244,4 +244,4 @@ after the required CLA and test checks pass. The quality workflow audits all npm
 dependencies, including development packages. High or critical security fixes on
 `main` are scanned and can trigger a patch image release. Branches must be current
 with `main`; major upgrades, conflicts, and failed checks still need attention. Development watch
-mode uses `npm run dev` with Node.js 18.11 or newer.
+mode uses `npm run dev` with Node.js 22.12 or newer; the image and CI use Node.js 26 LTS.
