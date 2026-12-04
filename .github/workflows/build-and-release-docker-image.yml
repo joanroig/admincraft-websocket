@@ -103,7 +103,7 @@ jobs:
           readme-filepath: ./README.md
           short-description: "WebSocket bridge to control Minecraft Bedrock and Java servers with Admincraft"
       - name: Create GitHub Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ needs.get-version.outputs.version }}
           name: Release ${{ needs.get-version.outputs.version }}
