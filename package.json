@@ -5,7 +5,7 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "dev": "nodemon server.js",
+    "dev": "node --watch server.js",
     "test": "node --test"
   },
   "dependencies": {
@@ -13,11 +13,8 @@
     "rcon-client": "^4.2.5",
     "ws": "^8.23.1"
   },
-  "devDependencies": {
-    "nodemon": "^3.0.1"
-  },
   "engines": {
-    "node": ">=18"
+    "node": ">=18.11"
   },
   "repository": {
     "type": "git",
