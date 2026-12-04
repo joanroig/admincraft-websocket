@@ -95,7 +95,7 @@ jobs:
             org.opencontainers.image.description=Admincraft bridge for Minecraft Bedrock and Java servers
             org.opencontainers.image.version=${{ needs.get-version.outputs.version }}
       - name: Update Docker Hub Description
-        uses: peter-evans/dockerhub-description@v3
+        uses: peter-evans/dockerhub-description@v5
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
