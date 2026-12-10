@@ -28,7 +28,7 @@ jobs:
         env:
           BEFORE: ${{ inputs.before || github.event.before }}
         run: '[[ "$BEFORE" =~ ^[0-9a-f]{40}$ ]]'
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           ref: ${{ inputs.before || github.event.before }}
           path: before
@@ -41,7 +41,7 @@ jobs:
             --format=json
             --output-file=before.json
             --lockfile=before/package-lock.json
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           ref: ${{ github.sha }}
           path: after
