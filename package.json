@@ -11,7 +11,7 @@
   "dependencies": {
     "jsonwebtoken": "^9.0.2",
     "rcon-client": "^5.0.0",
-    "ws": "^8.23.1"
+    "ws": "^8.23.2"
   },
   "engines": {
     "node": ">=22.12"
